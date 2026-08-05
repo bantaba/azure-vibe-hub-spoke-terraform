@@ -16,7 +16,7 @@ The storage account module has been significantly enhanced with comprehensive se
 #### Network Rules and Firewall
 - **Default Action**: Deny all traffic by default (`network_rules_default_action = "Deny"`)
 - **Bypass Services**: Azure services, logging, and metrics are allowed by default
-- **IP Allowlisting**: Support for specific IP ranges via `allowed_ip_ranges` variable
+- **IP Allowlisting**: Support for specific IP ranges via `allowed_ip_ranges` variable. Only scoped CIDR ranges should be used — broad ranges (e.g. `/16`) were removed from the default variable due to overly permissive access. See `src/modules/Storage/stgAccount/stage/allowed_ip_rules.csv` for the tracked allowlist.
 - **Subnet Integration**: Virtual network subnet access control via `allowed_subnet_ids`
 
 ### Authentication and Authorization

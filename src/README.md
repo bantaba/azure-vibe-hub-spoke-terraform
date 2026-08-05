@@ -98,9 +98,11 @@ environment = "dev"
 project_name = "hubspoke"
 
 # Network Configuration
+# Add only the specific IPs that require access. Corporate network ranges
+# (e.g. 131.107.0.0/16, 104.44.112.128/25) have been removed from the
+# default variable as they are too broad. Use scoped CIDR ranges instead.
 allowed_ip_rules = [
-  "your.public.ip.address/32",
-  "131.107.0.0/16"  # Microsoft corporate network
+  "your.public.ip.address/32"
 ]
 
 # VM Configuration

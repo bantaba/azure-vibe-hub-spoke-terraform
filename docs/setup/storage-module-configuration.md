@@ -51,9 +51,12 @@ network_rules_enabled = true
 network_rules_default_action = "Deny"
 
 # Allow specific IP ranges (optional)
+# Use narrow, scoped CIDR ranges. Broad corporate ranges (e.g. /16) should
+# be avoided - see src/modules/Storage/stgAccount/stage/allowed_ip_rules.csv
+# for the tracked allowlist and the rationale for each entry.
 allowed_ip_ranges = [
-  "203.0.113.0/24",  # Office network
-  "198.51.100.0/24"  # VPN network
+  "203.0.113.0/24",  # Office network (scoped /24)
+  "198.51.100.0/24"  # VPN network (scoped /24)
 ]
 
 # Allow specific subnets
@@ -319,7 +322,7 @@ Before deploying to production, verify:
 - [ ] Shared access keys are disabled (`shared_access_key_enabled = false`)
 - [ ] OAuth authentication is enabled (`default_to_oauth_authentication = true`)
 - [ ] Network rules are configured with deny-all default
-- [ ] Appropriate IP ranges and subnets are allowlisted
+- [ ] IP ranges in `allowed_ip_rules` are narrow/scoped (avoid broad ranges like /16 or /25 for corporate networks; refer to `src/modules/Storage/stgAccount/stage/allowed_ip_rules.csv`)
 - [ ] Blob versioning and change feed are enabled
 - [ ] Retention policies meet compliance requirements
 - [ ] Private endpoints are configured for production workloads
