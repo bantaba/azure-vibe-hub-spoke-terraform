@@ -8,9 +8,7 @@ variable "location" {
 
 variable "allowed_ip_rules" { #TODO to be imported from csv file to include user who added along with IP scope etc with PR
   type = set(string)
-  default = [
-    "131.107.0.0/16",    #Corp from https://msitexternalip.azurewebsites.net/ current IP is broad need to be scope down further same with 104.*
-    "104.44.112.128/25", #Corp
+  default = [   
     "67.183.33.89"       #nonWork i.e who this IP belongs to etc
   ]
 }
