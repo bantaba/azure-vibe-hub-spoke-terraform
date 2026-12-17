@@ -1,3 +1,5 @@
+[![Terraform Security Scan](https://github.com/bantaba/azure-vibe-hub-spoke-terraform/actions/workflows/terraform-security-scan.yml/badge.svg)](https://github.com/bantaba/azure-vibe-hub-spoke-terraform/actions/workflows/terraform-security-scan.yml)
+
 # Terraform Security Enhancement Project
 
 A comprehensive, production-ready security framework for Azure Terraform infrastructure that seamlessly integrates automated security scanning, intelligent workflow automation, and CI/CD pipelines with security gates.
