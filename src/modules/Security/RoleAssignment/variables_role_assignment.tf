@@ -38,7 +38,7 @@ variable "condition" {
 
 variable "condition_version" {
   type        = string
-  default     = null
+  default     = "2.0"
   description = "The version of the condition syntax"
 
   validation {
