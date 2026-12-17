@@ -148,7 +148,7 @@ jobs:
         sudo mv terrascan /usr/local/bin/
         terrascan version
         
-    - name: Run Checkov Security Scan
+    - name: Run Checkov Security Scan - JSON
       if: ${{ !inputs.skip_checkov }}
       continue-on-error: true
       run: |
@@ -157,21 +157,49 @@ jobs:
           --directory src/ \
           --output json \
           --output-file-path security/reports/checkov-report.json \
+    - name: Run Checkov Security Scan - YAML
+      if: ${{ !inputs.skip_checkov }}
+      continue-on-error: true
+      run: |
+        checkov \
+          --config-file security/sast-tools/.checkov.yaml \
+          --directory src/ \    
           --output sarif \
           --output-file-path security/reports/checkov-sarif.json \
+    - name: Run Checkov Security Scan - JUNIT
+      if: ${{ !inputs.skip_checkov }}
+      continue-on-error: true
+      run: |
+        checkov \
+          --config-file security/sast-tools/.checkov.yaml \
+          --directory src/ \
           --output junit \
           --output-file-path security/reports/checkov-junit.xml
           
-    - name: Run TFSec Security Scan
+    - name: Run TFSec - JSON output
       if: ${{ !inputs.skip_tfsec }}
       continue-on-error: true
       run: |
         tfsec src/ \
           --config-file security/sast-tools/.tfsec.yml \
           --format json \
-          --out security/reports/tfsec-report.json \
+          --out security/reports/tfsec-report.json
+          
+    - name: Run TFSec - SARFI output
+      if: ${{ !inputs.skip_tfsec }}
+      continue-on-error: true
+      run: |
+        tfsec src/ \
+          --config-file security/sast-tools/.tfsec.yml \
           --format sarif \
-          --out security/reports/tfsec-sarif.json \
+          --out security/reports/tfsec-sarif.json
+          
+    - name: Run TFSec - JUnit output
+      if: ${{ !inputs.skip_tfsec }}
+      continue-on-error: true
+      run: |
+        tfsec src/ \
+          --config-file security/sast-tools/.tfsec.yml \
           --format junit \
           --out security/reports/tfsec-junit.xml
           
