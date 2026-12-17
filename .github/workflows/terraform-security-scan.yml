@@ -209,7 +209,7 @@ jobs:
         tfsec src/ \
           --config-file security/sast-tools/.tfsec.yml \
           --format sarif \
-          --out security/reports/tfsec-sarif.json
+          --out security/reports/tfsec.sarif
           
     - name: Run TFSec - JUnit output
       if: ${{ !inputs.skip_tfsec }}
@@ -350,7 +350,7 @@ jobs:
       if: always()
       uses: github/codeql-action/upload-sarif@v4
       with:
-        sarif_file: security/reports/
+        sarif_file: security/reports/tfsec.sarif
         
     - name: Comment PR - Security Scan Results
       if: github.event_name == 'pull_request' && always()
