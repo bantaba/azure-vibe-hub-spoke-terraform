@@ -43,9 +43,9 @@ permissions:
 
 env:
   TERRAFORM_VERSION: '1.5.7'
-  CHECKOV_VERSION: '3.0.0'
-  TFSEC_VERSION: 'v1.28.0'
-  TERRASCAN_VERSION: '1.18.0'
+  CHECKOV_VERSION: '3.4.0'
+  TFSEC_VERSION: 'v1.28.14'
+  TERRASCAN_VERSION: '1.19.9'
 
 jobs:
   terraform-validate:
@@ -124,11 +124,14 @@ jobs:
         go-version: '1.21'
         
     - name: Create reports directory
-      run: mkdir -p security/reports
+      run: |
+        mkdir -p security/reports
+        echo ls -r security
       
     - name: Install Checkov
       if: ${{ !inputs.skip_checkov }}
       run: |
+        pip install --upgrade pip
         pip install checkov==${{ env.CHECKOV_VERSION }}
         checkov --version
         
