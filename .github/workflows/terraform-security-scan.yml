@@ -146,9 +146,23 @@ jobs:
     - name: Install Terrascan
       if: ${{ !inputs.skip_terrascan }}
       run: |
-        curl -L "$(curl -s https://api.github.com/repos/tenable/terrascan/releases/latest | grep -o -E "https://.+?_Linux_x86_64.tar.gz")" > terrascan.tar.gz
-        tar -xf terrascan.tar.gz terrascan && rm terrascan.tar.gz
+        # 1️⃣ Get the download URL for the latest Linux x86_64 binary
+        DOWNLOAD_URL=$(
+          curl -s https://api.github.com/repos/tenable/terrascan/releases/latest |
+          grep -o -E "https://.+?_Linux_x86_64\.tar\.gz"
+        )
+    
+        echo "Downloading Terrascan from $DOWNLOAD_URL"
+        curl -L "$DOWNLOAD_URL" -o terrascan.tar.gz
+    
+        # 2️⃣ Extract the binary and clean up
+        tar -xf terrascan.tar.gz terrascan
+        rm terrascan.tar.gz
+    
+        # 3️⃣ Move it to a location on the PATH
         sudo mv terrascan /usr/local/bin/
+    
+        # 4️⃣ Verify the installation
         terrascan version
         
     - name: Run Checkov Security Scan - JSON
