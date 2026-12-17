@@ -36,6 +36,11 @@ on:
         default: true
         type: boolean
 
+permissions:
+  security-events: write
+  actions: write
+  contents: read
+
 env:
   TERRAFORM_VERSION: '1.5.7'
   CHECKOV_VERSION: '3.0.0'
@@ -111,7 +116,7 @@ jobs:
     - name: Setup Python
       uses: actions/setup-python@v7
       with:
-        python-version: '3.11'
+        python-version: '3.13'
         
     - name: Setup Go
       uses: actions/setup-go@v7
@@ -287,6 +292,7 @@ jobs:
         EOF
         
     - name: Upload Security Reports
+      
       if: always()
       uses: actions/upload-artifact@v4
       with:
