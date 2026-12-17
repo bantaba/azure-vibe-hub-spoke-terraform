@@ -139,7 +139,6 @@ jobs:
         curl -sSL https://raw.githubusercontent.com/aquasecurity/tfsec/master/scripts/install_linux.sh | bash
         # The script already puts tfsec into /usr/local/bin, no sudo needed
         tfsec --version
-        tfsec --version
         
     - name: Install Terrascan
       if: ${{ !inputs.skip_terrascan }}
